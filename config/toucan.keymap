@@ -42,9 +42,16 @@
   quick-release;
 };
 
-// trackpad: MSE is active only while a finger is on the pad; NAV turns the pad into a scroller
+#define MSE_BINDINGS \
+  XXX              XXX              XXX              XXX              XXX                &msc SCRL_LEFT   &msc SCRL_DOWN   &mmv MOVE_UP     &msc SCRL_UP     &msc SCRL_RIGHT \
+  &kp LGUI         &kp LALT         &kp LSHFT        &kp LCTRL        XXX                &mkp MB5         &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_RIGHT  XXX             \
+  XXX              XXX              XXX              ___              XXX                &mkp MB4         XXX              XXX              XXX              XXX             \
+                                    &mkp MCLK        &mkp RCLK        &mkp LCLK          &mkp LCLK        &mkp RCLK        &mkp MCLK
+
+// trackpad: touching activates its own copy of MSE (layer 6) so that lifting the finger
+// does not clear MSE (layer 5) when it is held via a key. NAV turns the pad into a scroller.
 &is_touching_processor {
-  bindings = <&mo 5>;
+  bindings = <&mo 6>;
 };
 
 &trackpad_listener {
@@ -92,7 +99,7 @@
       //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
           &kp Z            &kp X            &kp C            &kp V            &kp B              &kp N            &kp M            &kp COMMA        &kp DOT          &kp SEMI
       //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
-                                            &lt 6 TAB        &lt 2 ESC        &lt 4 SPACE        &mt LSHFT RET    &lt 3 BSPC       &sk LALT
+                                            &lt 7 TAB        &lt 2 ESC        &lt 4 SPACE        &mt LSHFT RET    &lt 3 BSPC       &sk LALT
       //                                  +----------------+----------------+----------------+ +----------------+----------------+----------------+
       >;
     };
@@ -159,17 +166,12 @@
 
     mse_layer {
       display-name = "MSE";
-      bindings = <
-      //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
-          XXX              XXX              XXX              XXX              XXX                &msc SCRL_LEFT   &msc SCRL_DOWN   &mmv MOVE_UP     &msc SCRL_UP     &msc SCRL_RIGHT
-      //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
-          &kp LGUI         &kp LALT         &kp LSHFT        &kp LCTRL        XXX                &mkp MB5         &mmv MOVE_LEFT   &mmv MOVE_DOWN   &mmv MOVE_RIGHT  XXX
-      //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
-          XXX              XXX              XXX              ___              XXX                &mkp MB4         XXX              XXX              XXX              XXX
-      //+----------------+----------------+----------------+----------------+----------------+ +----------------+----------------+----------------+----------------+----------------+
-                                            &mkp MCLK        &mkp RCLK        &mkp LCLK          &mkp LCLK        &mkp RCLK        &mkp MCLK
-      //                                  +----------------+----------------+----------------+ +----------------+----------------+----------------+
-      >;
+      bindings = <MSE_BINDINGS>;
+    };
+
+    mse_touch_layer {
+      display-name = "MSE";
+      bindings = <MSE_BINDINGS>;
     };
 
     fun_layer {
